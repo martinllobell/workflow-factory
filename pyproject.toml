@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "workflow-factory"
+version = "0.1.0"
+description = "Splits work between a strong model that plans and reviews and a cheap one that writes the code, and measures what each accepted task costs."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+wf = "wf.cli:main"
+
+[tool.setuptools]
+packages = ["wf"]

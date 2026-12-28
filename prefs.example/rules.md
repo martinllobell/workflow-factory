@@ -1,0 +1,1 @@
+- Write what you want every plan and every review to respect, in any project. Keep it short: it is sent every time.

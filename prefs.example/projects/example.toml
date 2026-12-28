@@ -1,0 +1,21 @@
+# One file per project, and optionally example.md next to it with rules only for this project.
+repo = "~/code/my-project"        # a path or a URL. The factory works on its own clone, never on this one
+base = "main"
+context = ["AGENTS.md"]           # files of the repository the coder always gets
+setup = ""                        # run once in each new clone, such as "npm ci"
+gate_timeout_s = 600
+max_files_per_task = 5
+deliver = "branch"                # or "draft-pr". Nothing is ever merged
+
+[files]
+allow = ["src/", "tests/"]
+deny = [".github/"]
+
+[gates.python]                    # [gates.<scope>]: name = command. Each task says which scope it needs
+tests = "python3 -m unittest discover -s tests -t ."
+
+[hidden_tests]                    # delete it if the project can't run tests from an extra folder
+copy_to = "tests/_hidden"
+command = "python3 -m unittest discover -s tests/_hidden"
+fails_with = "^FAIL:"             # what a real failure prints. Without it, a test that can't even be imported looks like a
+                                  # reproduced bug. For pytest: "^E +(assert|AssertionError)"

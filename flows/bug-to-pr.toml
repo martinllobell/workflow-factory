@@ -1,0 +1,32 @@
+# A bug report in, a reviewed branch or draft pull request out.
+# Which model does each kind of stage is a preference ([roles] and [[ladder]] in preferences.toml), not part of the flow.
+
+[[stage]]
+id = "explore"          # cheap model, read only: where the bug lives -> research.md
+kind = "explore"
+
+[[stage]]
+id = "plan"             # strong model, read only: cause, closed tasks, hidden tests that fail today -> plan.json, plan.md
+kind = "plan"
+
+[[stage]]
+id = "approve-plan"
+kind = "gate"
+ask = "Read plan.md. Is the cause right, and do the hidden tests fail for that reason?"
+
+[[stage]]
+id = "execute"          # local-agent-factory, climbing the ladder
+kind = "execute"
+
+[[stage]]
+id = "review"           # strong model in a new session, read only -> review.md
+kind = "review"
+
+[[stage]]
+id = "deliver"
+kind = "deliver"
+
+[[stage]]
+id = "accept"           # approving it here is what counts as an accepted task. This program never merges.
+kind = "gate"
+ask = "Would you merge it as it is?"

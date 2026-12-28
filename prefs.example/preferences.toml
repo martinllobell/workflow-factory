@@ -1,0 +1,37 @@
+# Your preferences. `wf init` copies this folder to ~/.config/workflow-factory; nothing here is read from the repository.
+
+claude = "claude"                 # the command; it uses the login this machine already has
+runner = "~/local-agent-factory/pipelines/repo-tasks"
+bins = []                         # folders put first in PATH for the coder, for example where `pi` is
+max_usd_per_run = 5.0             # at API list price; a run stops there
+stage_timeout_s = 900
+
+# Delete this table, and the "local" step below, if you don't have a local model.
+[local]
+profile = "models/local.toml"
+
+[roles.explore]
+model = "haiku"
+[roles.plan]
+model = "opus"
+effort = "high"
+[roles.review]
+model = "opus"
+[roles.solo]                      # the comparison: Claude Code alone
+model = "opus"
+
+# Who writes the code, in order. Each step starts from the best attempt so far.
+[[ladder]]
+agent = "local"
+attempts = 3
+[[ladder]]
+agent = "sonnet"
+attempts = 1
+
+# Any other command that edits the files in the current folder can be a step:
+# [agents.codex]
+# command = ["codex", "exec", "--sandbox", "workspace-write", "{prompt}"]
+
+# [git]                           # who signs the commits of the runs; default: your git configuration
+# name = "..."
+# email = "..."

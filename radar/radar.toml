@@ -1,0 +1,59 @@
+# Tools and ways of working that other developers use, and what was decided about each one.
+# adopt: in use. try: next in line to be measured. watch: look again on `review`. drop: decided against it.
+# "measured" says who measured what. A tool moves to "adopt" only after a comparison with `wf report`.
+
+[[tool]]
+name = "local-agent-factory"
+status = "adopt"
+why = "The coder: closed tasks, a list of files, checks and hidden tests that decide. Used without changing it."
+measured = "By the owner: with the `check` tool, 19 of 26 private tasks passed at the first attempt and 23 of 26 in the end."
+source = "https://github.com/martinllobell/local-agent-factory"
+review = 2027-03-31
+
+[[tool]]
+name = "One fresh session per stage"
+status = "adopt"
+why = "Research, plan and code in separate sessions that hand over a short file, so no session drags a huge context."
+measured = "By the owner: 58% of a month's cost was in messages with more than 200k tokens of context. The gain is not measured yet."
+source = "https://github.com/martinllobell/workflow-factory"
+review = 2027-01-31
+
+[[tool]]
+name = "Claude Code in safe mode for each stage"
+status = "adopt"
+why = "`claude -p --safe-mode` leaves out plugins, MCP servers and personal instructions that a stage doesn't need."
+measured = "By the owner: a stage starts near 6 thousand tokens; a normal session here starts near 44 thousand."
+source = "https://code.claude.com/docs/en/cli-reference"
+review = 2027-03-31
+
+[[tool]]
+name = "Delegating small text jobs to a local model"
+status = "drop"
+why = "Handing over pieces costs more in briefing and checking than it saves. Only whole tasks are delegated here."
+measured = "By its author, over 2,159 delegations: more output tokens spent than saved, and about 20 s more per call."
+source = "https://github.com/IsmaelMartinez/delegate-local"
+review = 2027-06-30
+
+[[tool]]
+name = "localagents"
+status = "watch"
+why = "Runs whole Claude Code or OpenCode sessions against a local server, with a monitor. It asks for 128k of context per request; the owner's PC gives 40k to 64k."
+measured = "Nothing found."
+source = "https://github.com/ccebelenski/localagents"
+review = 2027-03-31
+
+[[tool]]
+name = "Blood"
+status = "watch"
+why = "Language of the OpenCode team, with a skill for agents. Tried apart from this repository: it works, but it is pre-alpha and promises no compatibility before 1.0."
+measured = "By the owner, docs/blood.md."
+source = "https://github.com/anomalyco/blood"
+review = 2027-03-31
+
+[[tool]]
+name = "Backlog.md"
+status = "try"
+why = "A task board in Markdown files inside the repository. A candidate for the way work comes in."
+measured = "Not tried yet."
+source = "https://github.com/MrLesk/Backlog.md"
+review = 2027-01-31
