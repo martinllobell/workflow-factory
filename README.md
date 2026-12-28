@@ -24,6 +24,27 @@ comparison that decides whether it saves anything has not been run. See [docs/de
 Each stage is a new session that reads a short file, so none of them drags a long conversation. The coder is
 [local-agent-factory](https://github.com/martinllobell/local-agent-factory), used as it is.
 
+## A real run
+
+A small calendar project, made up for this, offered free time in the middle of a long meeting. Haiku found the line, Opus
+planned the fix and wrote five hidden tests, four of which failed because of the bug. The first review stopped the change:
+
+> **FIX.** The visible regression test required by the plan is missing. Reverting line 8 to the old buggy `end` would leave
+> the repo's own tests passing.
+
+After a new plan the second review said MERGE. `wf report`, shortened:
+
+```
+stage    model   calls  usd    minutes
+explore  haiku   1      0.003  0.3
+plan     opus    2      0.219  0.8
+review   opus    2      0.157  0.4
+execute  sonnet  2      0.062  0.3
+```
+
+The two calls to Sonnet were refused permission to edit on that machine, so a fixed script stood in for the coder. The run
+shows that the planning, the gates and the review work, not how well a model codes.
+
 ## Start
 
 You need Python 3.11, git, Claude Code with a login, and a clone of local-agent-factory. A local model is optional.
@@ -52,3 +73,7 @@ They live in `~/.config/workflow-factory`, never in this repository: which model
 your rules in plain text, and one file per project with its checks. [prefs.example](prefs.example) explains each line.
 
 More: [design](docs/design.md) · [decisions](docs/decisions.md) · [the Blood trial](docs/blood.md)
+
+## License
+
+[MIT](LICENSE)
